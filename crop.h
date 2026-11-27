@@ -38,10 +38,14 @@ public:
 // Constructor por defecto
 Crop::Crop() : name(""), season(""), growDays(0), regrowDays(0), sellPrice(0), seedCost(0) {}
 
-// Constructor por parámetros
+// Constructor por parámetros con validación de valores negativos
 Crop::Crop(string name, string season, int growDays, int regrowDays, int sellPrice, int seedCost)
-    : name(name), season(season), growDays(growDays), regrowDays(regrowDays), 
-      sellPrice(sellPrice), seedCost(seedCost) {}
+    : name(name),
+      season(season),
+      growDays(growDays > 0 ? growDays : 0),
+      regrowDays(regrowDays > 0 ? regrowDays : 0),
+      sellPrice(sellPrice >= 0 ? sellPrice : 0),
+      seedCost(seedCost >= 0 ? seedCost : 0) {}
 
 // Getters
 string Crop::getName() const { return name; }
@@ -57,12 +61,12 @@ bool Crop::canRegrow() const {
 }
 
 float Crop::dailyCropsProfit() const {
+    if (growDays <= 0 || growDays > 28) return 0.0f;
+
     if (!canRegrow()) {
-        if (growDays <= 0) return 0.0f;
         float netProfit = sellPrice - seedCost;
         return netProfit / growDays;
     } else {
-        if (regrowDays <= 0) return 0.0f;
         int totalHarvest = 1 + ((28 - growDays) / regrowDays);
         float totalRevenue = totalHarvest * sellPrice;
         float netProfit = totalRevenue - seedCost;

@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <iomanip>
+#include <limits>
 
 #include "crop.h"
 #include "mergeSort.h"
@@ -35,37 +36,57 @@ int main() {
     ifstream file("crops.txt");
 
     if (!file.is_open()) {
-        cout << "Hubo un error al abrir crops.txt, verifica que este en la misma carpeta.\n";
+        cout << "Hubo un error al abrir crops.txt.\n";
         return 1;
     }
 
     vector<Crop> crops;
-    BST<string> cropTree; // Instancia de nuestra estructura no lineal (BST)
+    BST<string> cropTree; 
     string line;
 
-    // Descartar la cabecera
     getline(file, line);
 
-    // Complejidad: O(n) - Lectura lineal de las líneas del archivo
     while (getline(file, line)) {
+        if (line.empty()) continue;
+
         stringstream ss(line);
         string name, season, strGrow, strRegrow, strSell, strSeed;
 
-        getline(ss, name, ',');
-        getline(ss, season, ',');
-        getline(ss, strGrow, ',');
-        getline(ss, strRegrow, ',');
-        getline(ss, strSell, ',');
-        getline(ss, strSeed);
+        if (!getline(ss, name, ',') ||
+            !getline(ss, season, ',') ||
+            !getline(ss, strGrow, ',') ||
+            !getline(ss, strRegrow, ',') ||
+            !getline(ss, strSell, ',') ||
+            !getline(ss, strSeed)) {
+            continue; 
+        }
 
-        Crop newCrop(name, season, stoi(strGrow), stoi(strRegrow), stoi(strSell), stoi(strSeed));
-        crops.push_back(newCrop);
+        if (name.empty() || season.empty()) continue;
 
-        // Insertar el nombre en el Árbol Binario de Búsqueda
-        cropTree.add(name);
+        try {
+            int growDays = stoi(strGrow);
+            int regrowDays = stoi(strRegrow);
+            int sellPrice = stoi(strSell);
+            int seedCost = stoi(strSeed);
+
+            if (growDays <= 0 || regrowDays < 0 || sellPrice < 0 || seedCost < 0) {
+                continue; 
+            }
+
+            Crop newCrop(name, season, growDays, regrowDays, sellPrice, seedCost);
+            crops.push_back(newCrop);
+            cropTree.add(name);
+        } catch (const exception&) {
+            continue; 
+        }
     }
 
     file.close();
+
+    if (crops.empty()) {
+        cout << "No se cargaron cultivos validos desde crops.txt.\n";
+        return 1;
+    }
 
     Sorts<Crop> sorter;
     int opcion = 0;
@@ -81,6 +102,14 @@ int main() {
         cout << "7. Salir\n";
         cout << "Selecciona una opcion: ";
         cin >> opcion;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Entrada invalida.\n";
+            opcion = 0;
+            continue;
+        }
 
         if (opcion == 1) {
             cout << "\n--- Lista de Cultivos (Sin Ordenar) ---";
@@ -100,6 +129,13 @@ int main() {
             cout << "3. Fall\n";
             cout << "Opcion: ";
             cin >> opcionTemp;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Entrada invalida. \n";
+                continue;
+            }
 
             string selectedSeason = "";
             if (opcionTemp == 1) selectedSeason = "Spring";
@@ -122,10 +158,15 @@ int main() {
             printCrops(sortedSeasonCrops);
 
         } else if (opcion == 4) {
-            // Búsqueda eficiente O(log n) en el BST
             string searchName;
-            cout << "\nIngresa el nombre exacto del cultivo : ";
-            cin >> searchName;
+            cout << "\nIngresa el nombre exacto del cultivo: ";
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            getline(cin, searchName);
+
+            if (searchName.empty()) {
+                cout << "\n[X] El nombre del cultivo no puede estar vacio.\n";
+                continue;
+            }
 
             if (cropTree.find(searchName)) {
                 cout << "\n[!] Cultivo encontrado.\n";
@@ -148,12 +189,10 @@ int main() {
             }
 
         } else if (opcion == 5) {
-            // Recorrido Inorder para mostrar los datos ordenados alfabéticamente
-            cout << "\n--- Cultivos en Orden Alfabetico (BST Inorder) ---\n";
+            cout << "\n--- Cultivos en Orden Alfabetico ---\n";
             cropTree.printInorder();
 
         } else if (opcion == 6) {
-            // Filtrar usando el método canRegrow()
             vector<Crop> regrowCrops;
             for (const Crop& c : crops) {
                 if (c.canRegrow()) {
