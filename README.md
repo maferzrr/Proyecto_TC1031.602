@@ -29,32 +29,67 @@ En *Stardew Valley*, maximizar las ganancias requiere calcular el retorno neto d
 ## Análisis de Complejidad
 
 ### 1. Algoritmo de Ordenamiento (`mergeSort.h`)
-* **`mergeSort`:** Mejor $O(n \log n)$ | Promedio $O(n \log n)$ | Peor $O(n \log n)$ — Crea el arreglo auxiliar e inicia la recursión.
-* **`mergeSplit`:** Mejor $O(\log n)$ | Promedio $O(\log n)$ | Peor $O(\log n)$ — Divide el arreglo en mitades recursivamente.
-* **`mergeArray`:** Mejor $O(n)$ | Promedio $O(n)$ | Peor $O(n)$ — Mezcla dos subarreglos ordenados.
-* **`copyArray`:** Mejor $O(n)$ | Promedio $O(n)$ | Peor $O(n)$ — Copia los elementos del arreglo auxiliar al original.
-* **Complejidad espacial:** $O(n)$ debido al vector auxiliar `tmp`.
+
+| Método | Complejidad Temporal y Espacial |
+| :--- | :--- |
+| `mergeSort` | **Mejor / Promedio / Peor:** $O(n \log n)$ — Espacio auxiliar $O(n)$. |
+| `mergeSplit` | **Mejor / Promedio / Peor:** $O(\log n)$ — División recursiva en mitades. |
+| `mergeArray` | **Mejor / Promedio / Peor:** $O(n)$ — Mezcla ordenada de subarreglos. |
+| `copyArray` | **Mejor / Promedio / Peor:** $O(n)$ — Copia del arreglo temporal al original. |
 
 ### 2. Estructura de Datos: BST (`BST.h`)
-* **`add` / `addRecursive`:** Mejor $O(1)$ | Promedio $O(\log n)$ | Peor $O(n)$ — Inserta un nodo nuevo ($O(n)$ si el árbol queda desbalanceado).
-* **`find` / `findRecursive`:** Mejor $O(1)$ | Promedio $O(\log n)$ | Peor $O(n)$ — Busca una clave descartando la mitad del subárbol en cada nivel.
-* **`printInorder` / `inorderRecursive`:** Mejor $O(n)$ | Promedio $O(n)$ | Peor $O(n)$ — Recorre todos los nodos en orden alfabético.
-* **`removeAll` / `clearRecursive`:** Mejor $O(n)$ | Promedio $O(n)$ | Peor $O(n)$ — Libera la memoria dinámica de cada nodo en postorden.
-* **`empty`:** Mejor $O(1)$ | Promedio $O(1)$ | Peor $O(1)$ — Verifica si la raíz es nula.
+
+| Método | Complejidad (Mejor / Promedio / Peor) |
+| :--- | :--- |
+| `add` / `addRecursive` | $O(1)$ / $O(\log n)$ / $O(n)$ — Inserción de nodo ($O(n)$ si está desbalanceado). |
+| `find` / `findRecursive` | $O(1)$ / $O(\log n)$ / $O(n)$ — Búsqueda descartando medio subárbol por nivel. |
+| `printInorder` / `inorderRecursive` | $O(n)$ / $O(n)$ / $O(n)$ — Recorrido completo en orden alfabético. |
+| `removeAll` / `clearRecursive` | $O(n)$ / $O(n)$ / $O(n)$ — Liberación de memoria en postorden. |
+| `empty` | $O(1)$ / $O(1)$ / $O(1)$ — Verificación de raíz nula. |
 
 ### 3. Clase `Crop` (`crop.h`)
-* **Constructores y Getters:** $O(1)$ en todos los casos — Acceso y asignación directa de atributos.
-* **`canRegrow()`:** $O(1)$ en todos los casos — Comparación booleana simple (`regrowDays > 0`).
-* **`dailyCropsProfit()`:** $O(1)$ en todos los casos — Operaciones aritméticas constantes sin ciclos.
-* **`operator<`:** $O(1)$ en todos los casos — Comparación directa entre dos ganancias diarias.
 
-### 4. Programa Principal y Opciones del Menú (`JunimosCropAssistant.cpp`)
-* **Carga de `crops.txt`:** Mejor $O(n)$ | Promedio $O(n \log n)$ | Peor $O(n^2)$ — Lee $n$ líneas en $O(n)$ e inserta cada cultivo en el BST.
-* **`printCrops()`:** Mejor $O(n)$ | Promedio $O(n)$ | Peor $O(n)$ — Recorre el vector para imprimir los cultivos en tabla.
-* **`leerOpcion()` (Validación):** Mejor $O(1)$ | Promedio $O(1)$ | Peor $O(k)$ — Valida los $k$ caracteres ingresados por el usuario.
-* **Opción 1 (Lista sin ordenar):** Mejor $O(n)$ | Promedio $O(n)$ | Peor $O(n)$ — Llama directamente a `printCrops(crops)`.
-* **Opción 2 (Ordenar por rentabilidad):** Mejor $O(n \log n)$ | Promedio $O(n \log n)$ | Peor $O(n \log n)$ — Ejecuta `mergeSort` sobre los $n$ cultivos.
-* **Opción 3 (Filtrar por temporada):** Mejor $O(n)$ | Promedio $O(n \log n)$ | Peor $O(n \log n)$ — Filtra en $O(n)$ y ordena los $m$ resultados con `mergeSort` en $O(m \log m)$.
-* **Opción 4 (Buscar por nombre):** Mejor $O(1)$ | Promedio $O(n)$ | Peor $O(n)$ — Busca en el BST ($O(\log n)$ promedio) y recupera los detalles en el vector ($O(n)$).
-* **Opción 5 (Orden alfabético):** Mejor $O(n)$ | Promedio $O(n)$ | Peor $O(n)$ — Ejecuta `printInorder()` sobre el BST.
-* **Opción 6 (Cultivos multi-cosecha):** Mejor $O(n)$ | Promedio $O(n \log n)$ | Peor $O(n \log n)$ —
+| Método | Complejidad (Mejor / Promedio / Peor) |
+| :--- | :--- |
+| Constructores y Getters | $O(1)$ — Lectura y asignación directa de atributos. |
+| `canRegrow()` | $O(1)$ — Comparación booleana (`regrowDays > 0`). |
+| `dailyCropsProfit()` | $O(1)$ — Operaciones aritméticas constantes sin ciclos. |
+| `operator<` | $O(1)$ — Comparación directa entre dos ganancias diarias. |
+
+### 4. Programa Principal y Menú (`JunimosCropAssistant.cpp`)
+
+| Componente / Opción | Complejidad (Mejor / Promedio / Peor) |
+| :--- | :--- |
+| Carga de `crops.txt` | $O(n)$ / $O(n \log n)$ / $O(n^2)$ — Lee $n$ líneas e inserta en el BST. |
+| `printCrops()` | $O(n)$ / $O(n)$ / $O(n)$ — Recorre el vector para imprimir la tabla. |
+| `leerOpcion()` | $O(1)$ / $O(1)$ / $O(k)$ — Valida los $k$ caracteres ingresados. |
+| **Opción 1:** Lista sin ordenar | $O(n)$ / $O(n)$ / $O(n)$ — Llama a `printCrops(crops)`. |
+| **Opción 2:** Ordenar por rentabilidad | $O(n \log n)$ / $O(n \log n)$ / $O(n \log n)$ — Ejecuta `mergeSort`. |
+| **Opción 3:** Filtrar por temporada | $O(n)$ / $O(n \log n)$ / $O(n \log n)$ — Filtra y ordena subconjunto. |
+| **Opción 4:** Buscar por nombre | $O(1)$ / $O(n)$ / $O(n)$ — Busca en BST ($O(\log n)$) y consulta vector ($O(n)$). |
+| **Opción 5:** Orden alfabético | $O(n)$ / $O(n)$ / $O(n)$ — Recorrido `printInorder()` del BST. |
+| **Opción 6:** Cultivos multi-cosecha | $O(n)$ / $O(n \log n)$ / $O(n \log n)$ — Filtra con `canRegrow()` y ordena. |
+| **Opción 7:** Salir | $O(n)$ / $O(n)$ / $O(n)$ — Ejecuta `~BST()` liberando los $n$ nodos. |
+
+### Complejidad Final del Programa
+Considerando la carga inicial de datos y la ejecución de las operaciones principales del menú interactivo, la complejidad temporal dominante del sistema es **$O(n \log n)$** en el caso promedio (y **$O(n^2)$** en el peor caso si el árbol queda completamente desbalanceado al cargar los datos), con una complejidad espacial de **$O(n)$**.
+
+---
+
+## Estructura del Proyecto
+
+* `JunimosCropAssistant.cpp`: Programa principal, lectura de archivo y menú interactivo.
+* `crop.h`: Definición de la clase `Crop`, cálculo de rentabilidad y sobrecarga del operador `<`.
+* `mergeSort.h`: Implementación genérica de *Merge Sort* mediante plantillas (`template`).
+* `BST.h`: Implementación genérica de un Árbol Binario de Búsqueda.
+* `crops.txt`: Archivo de entrada con los datos de los cultivos en formato CSV.
+
+---
+
+## Compilación y Ejecución
+
+Asegúrate de que `crops.txt` se encuentre en el mismo directorio que el ejecutable.
+
+```bash
+g++ JunimosCropAssistant.cpp -o JunimosCropAssistant
+./JunimosCropAssistant
