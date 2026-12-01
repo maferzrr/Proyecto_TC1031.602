@@ -32,24 +32,24 @@ En *Stardew Valley*, maximizar las ganancias requiere calcular el retorno neto d
 
 | Método | Complejidad Temporal y Espacial |
 | :--- | :--- |
-| `mergeSort` | **Mejor / Promedio / Peor:** $O(n \log n)$ — Espacio auxiliar $O(n)$. |
-| `mergeSplit` | **Mejor / Promedio / Peor:** $O(\log n)$ — División recursiva en mitades. |
-| `mergeArray` | **Mejor / Promedio / Peor:** $O(n)$ — Mezcla ordenada de subarreglos. |
-| `copyArray` | **Mejor / Promedio / Peor:** $O(n)$ — Copia del arreglo temporal al original. |
+| `mergeSort` |  $O(n \log n)$ — Espacio auxiliar $O(n)$. |
+| `mergeSplit` | $O(\log n)$ — División recursiva en mitades. |
+| `mergeArray` |  $O(n)$ — Mezcla ordenada de subarreglos. |
+| `copyArray` |  $O(n)$ — Copia del arreglo temporal al original. |
 
 ### 2. Estructura de Datos: BST (`BST.h`)
 
-| Método | Complejidad (Mejor / Promedio / Peor) |
+| Método | Complejidad |
 | :--- | :--- |
-| `add` / `addRecursive` | $O(1)$ / $O(\log n)$ / $O(n)$ — Inserción de nodo ($O(n)$ si está desbalanceado). |
-| `find` / `findRecursive` | $O(1)$ / $O(\log n)$ / $O(n)$ — Búsqueda descartando medio subárbol por nivel. |
-| `printInorder` / `inorderRecursive` | $O(n)$ / $O(n)$ / $O(n)$ — Recorrido completo en orden alfabético. |
-| `removeAll` / `clearRecursive` | $O(n)$ / $O(n)$ / $O(n)$ — Liberación de memoria en postorden. |
-| `empty` | $O(1)$ / $O(1)$ / $O(1)$ — Verificación de raíz nula. |
+| `add` / `addRecursive` | $O(n)$ — Inserción de nodo ($O(n)$ si está desbalanceado). |
+| `find` / `findRecursive` | $O(n)$ — Búsqueda descartando medio subárbol por nivel. |
+| `printInorder` / `inorderRecursive` | $O(n)$ — Recorrido completo en orden alfabético. |
+| `removeAll` / `clearRecursive` | $O(n)$ — Liberación de memoria en postorden. |
+| `empty` | $O(1)$ — Verificación de raíz nula. |
 
 ### 3. Clase `Crop` (`crop.h`)
 
-| Método | Complejidad (Mejor / Promedio / Peor) |
+| Método | Complejidad |
 | :--- | :--- |
 | Constructores y Getters | $O(1)$ — Lectura y asignación directa de atributos. |
 | `canRegrow()` | $O(1)$ — Comparación booleana (`regrowDays > 0`). |
@@ -58,18 +58,18 @@ En *Stardew Valley*, maximizar las ganancias requiere calcular el retorno neto d
 
 ### 4. Programa Principal y Menú (`JunimosCropAssistant.cpp`)
 
-| Componente / Opción | Complejidad (Mejor / Promedio / Peor) |
+| Componente / Opción | Complejidad |
 | :--- | :--- |
-| Carga de `crops.txt` | $O(n)$ / $O(n \log n)$ / $O(n^2)$ — Lee $n$ líneas e inserta en el BST. |
-| `printCrops()` | $O(n)$ / $O(n)$ / $O(n)$ — Recorre el vector para imprimir la tabla. |
-| `leerOpcion()` | $O(1)$ / $O(1)$ / $O(k)$ — Valida los $k$ caracteres ingresados. |
-| **Opción 1:** Lista sin ordenar | $O(n)$ / $O(n)$ / $O(n)$ — Llama a `printCrops(crops)`. |
-| **Opción 2:** Ordenar por rentabilidad | $O(n \log n)$ / $O(n \log n)$ / $O(n \log n)$ — Ejecuta `mergeSort`. |
-| **Opción 3:** Filtrar por temporada | $O(n)$ / $O(n \log n)$ / $O(n \log n)$ — Filtra y ordena subconjunto. |
-| **Opción 4:** Buscar por nombre | $O(1)$ / $O(n)$ / $O(n)$ — Busca en BST ($O(\log n)$) y consulta vector ($O(n)$). |
-| **Opción 5:** Orden alfabético | $O(n)$ / $O(n)$ / $O(n)$ — Recorrido `printInorder()` del BST. |
-| **Opción 6:** Cultivos multi-cosecha | $O(n)$ / $O(n \log n)$ / $O(n \log n)$ — Filtra con `canRegrow()` y ordena. |
-| **Opción 7:** Salir | $O(n)$ / $O(n)$ / $O(n)$ — Ejecuta `~BST()` liberando los $n$ nodos. |
+| Carga de `crops.txt` | $O(n^2)$ — Lee $n$ líneas e inserta en el BST. |
+| `printCrops()` | $O(n)$ — Recorre el vector para imprimir la tabla. |
+| `leerOpcion()` | $O(k)$ — Valida los $k$ caracteres ingresados. |
+| **Opción 1:** Lista sin ordenar | $O(n)$ — Llama a `printCrops(crops)`. |
+| **Opción 2:** Ordenar por rentabilidad | $O(n \log n)$ — Ejecuta `mergeSort`. |
+| **Opción 3:** Filtrar por temporada | $O(n \log n)$ — Filtra y ordena subconjunto. |
+| **Opción 4:** Buscar por nombre | $O(n)$ — Busca en BST ($O(\log n)$) y consulta vector ($O(n)$). |
+| **Opción 5:** Orden alfabético | $O(n)$ — Recorrido `printInorder()` del BST. |
+| **Opción 6:** Cultivos multi-cosecha | $O(n \log n)$ — Filtra con `canRegrow()` y ordena. |
+| **Opción 7:** Salir | $O(n)$ — Ejecuta `~BST()` liberando los $n$ nodos. |
 
 ### Complejidad Final del Programa
 Considerando la carga inicial de datos y la ejecución de las operaciones principales del menú interactivo, la complejidad temporal dominante del sistema es **$O(n \log n)$** en el caso promedio (y **$O(n^2)$** en el peor caso si el árbol queda completamente desbalanceado al cargar los datos), con una complejidad espacial de **$O(n)$**.
