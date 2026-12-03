@@ -45,4 +45,53 @@ En *Stardew Valley*, maximizar las ganancias requiere calcular el retorno neto d
 | `find` / `findRecursive` | $O(n)$ — Búsqueda descartando medio subárbol por nivel. |
 | `printInorder` / `inorderRecursive` | $O(n)$ — Recorrido completo en orden alfabético. |
 | `removeAll` / `clearRecursive` | $O(n)$ — Liberación de memoria en postorden. |
-| `empty` | $O(1)$ — Verificación de raíz nula.
+| `empty` | $O(1)$ — Verificación de raíz nula. |
+
+### 3. Clase `Crop` (`crop.h`)
+
+| Método | Complejidad |
+| :--- | :--- |
+| Constructores y Getters | $O(1)$ — Lectura y asignación directa de atributos. |
+| `canRegrow()` | $O(1)$ — Comparación booleana (`regrowDays > 0`). |
+| `dailyCropsProfit()` | $O(1)$ — Operaciones aritméticas constantes sin ciclos. |
+| `operator<` | $O(1)$ — Comparación directa entre dos ganancias diarias. |
+
+### 4. Programa Principal y Menú (`JunimosCropAssistant.cpp`)
+
+| Componente / Opción | Complejidad |
+| :--- | :--- |
+| Carga de `crops.txt` | $O(n^2)$ — Lee $n$ líneas e inserta en el BST. |
+| `printCrops()` | $O(n)$ — Recorre el vector para imprimir la tabla. |
+| `exportFile()` | $O(n)$ — Escribe la tabla de cultivos en un archivo `.txt`. |
+| `leerOpcion()` | $O(k)$ — Valida los $k$ caracteres ingresados. |
+| **Opción 1:** Lista sin ordenar | $O(n)$ — Llama a `printCrops(crops)`. |
+| **Opción 2:** Ordenar por rentabilidad | $O(n \log n)$ — Ejecuta `mergeSort`. |
+| **Opción 3:** Filtrar por temporada | $O(n \log n)$ — Filtra y ordena subconjunto. |
+| **Opción 4:** Buscar por nombre | $O(n)$ — Busca en BST ($O(\log n)$) y consulta vector ($O(n)$). |
+| **Opción 5:** Orden alfabético | $O(n)$ — Recorrido `printInorder()` del BST. |
+| **Opción 6:** Cultivos multi-cosecha | $O(n \log n)$ — Filtra con `canRegrow()` y ordena. |
+| **Opción 7:** Guardar reporte en archivo | $O(n \log n)$ — Ordena (si aplica) y exporta mediante `exportFile()`. |
+| **Opción 8:** Salir | $O(n)$ — Ejecuta `~BST()` liberando los $n$ nodos. |
+
+### Complejidad Final del Programa
+Considerando la carga inicial de datos y la ejecución de las operaciones principales del menú interactivo, la complejidad temporal dominante del sistema es **$O(n \log n)$** en el caso promedio (y **$O(n^2)$** en el peor caso si el árbol queda completamente desbalanceado al cargar los datos), con una complejidad espacial de **$O(n)$**.
+
+---
+
+## Estructura del Proyecto
+
+- `JunimosCropAssistant.cpp`: Programa principal, lectura de archivo y menú interactivo.
+- `crop.h`: Definición de la clase `Crop`, cálculo de rentabilidad y sobrecarga del operador `<`.
+- `mergeSort.h`: Implementación genérica de *Merge Sort* mediante plantillas (`template`).
+- `BST.h`: Implementación genérica de un Árbol Binario de Búsqueda.
+- `crops.txt`: Archivo de entrada con los datos de los cultivos en formato CSV.
+
+---
+
+## Compilación y Ejecución
+
+Asegúrate de que `crops.txt` se encuentre en el mismo directorio que el ejecutable.
+
+```bash
+g++ JunimosCropAssistant.cpp -o JunimosCropAssistant
+./JunimosCropAssistant
