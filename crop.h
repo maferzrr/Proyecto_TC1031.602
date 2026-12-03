@@ -1,9 +1,32 @@
+/*
+ * Proyecto Junimo Crop Assistant — Clase Crop
+
+  * María Fernanda Zetina Reyes 
+
+ * Materia: TC1031 Programación de Estructuras de Datos y Algoritmos
+ *          Fundamentales
+ * 
+ * En este archivo se define e implementa la clase Crop, la cual modela las
+ * características económicas y tiempos de crecimiento de un cultivo, así como
+ * el cálculo de su ganancia diaria neta y su criterio de comparación.
+ */
+
 #ifndef CROP_H
 #define CROP_H
 
 #include <string>
 
 using namespace std;
+
+/**
+ * Crop modela los atributos y métricas de rentabilidad de un cultivo.
+ * 
+ * Almacena su nombre, temporada de siembra, días de crecimiento inicial, días
+ * de rebrote, precio de venta y costo de semilla.
+ * 
+ * Permite calcular la ganancia neta diaria en una temporada de 28 días y
+ * compararse con otros cultivos mediante el operador <.
+ */
 
 class Crop {
 private:
@@ -27,11 +50,43 @@ public:
     int getSellPrice() const;
     int getSeedCost() const;
 
-    // Métodos
+    /**
+     * canRegrow indica si el cultivo puede volver a dar fruto tras la primera cosecha.
+     *
+     * Evalúa si el atributo regrowDays es estrictamente mayor a cero.
+     *
+     * @param
+     * @return bool true si es un cultivo multi-cosecha, false si es de cosecha única
+     */
+
     bool canRegrow() const;
+
+    /**
+ * dailyCropsProfit calcula la ganancia neta diaria de un cultivo en una temporada de 28 días.
+ *
+ * Valida que growDays esté dentro del rango válido. Para cultivos
+ * de cosecha única divide la ganancia neta (sellPrice - seedCost) entre growDays.
+ * 
+ * Para cultivos multi-cosecha calcula el total de cosechas posibles en 28 días,
+ * obtiene el ingreso acumulado menos el costo inicial de la semilla y lo divide
+ * entre los 28 días de la temporada.
+ *
+ * @param
+ * @return float ganancia neta diaria en oro (g/día), o 0.0f si los días son inválidos
+ */
+
     float dailyCropsProfit() const;
 
-    // Sobrecarga de operador
+    /**
+     * operator< compara dos cultivos según su rentabilidad diaria.
+     *
+     * Permite que algoritmos de ordenamiento como Merge Sort ordenen objetos Crop
+     * de menor a mayor ganancia diaria neta.
+     *
+     * @param const Crop& other objeto Crop contra el cual se compara
+     * @return bool true si la ganancia diaria de este cultivo es menor a la de other
+     */
+
     bool operator<(const Crop& other) const;
 };
 
@@ -55,7 +110,7 @@ int Crop::getRegrowDays() const { return regrowDays; }
 int Crop::getSellPrice() const { return sellPrice; }
 int Crop::getSeedCost() const { return seedCost; }
 
-// Métodos
+
 bool Crop::canRegrow() const {
     return regrowDays > 0;
 }
@@ -74,7 +129,6 @@ float Crop::dailyCropsProfit() const {
     }
 }
 
-// Sobrecarga de operador
 bool Crop::operator<(const Crop& other) const {
     return dailyCropsProfit() < other.dailyCropsProfit();
 }
